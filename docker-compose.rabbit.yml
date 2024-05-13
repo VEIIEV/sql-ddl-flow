@@ -1,0 +1,12 @@
+version: "3.9"  # optional since v1.27.0
+services:
+  rabbitmq:
+    image: rabbitmq:3.10.7-management
+    environment:
+      - RABBITMQ_DEFAULT_USER=jaydata
+      - RABBITMQ_DEFAULT_PASS=toor
+    volumes:
+      - ./config/rabbitmq.conf:/etc/rabbitmq/rabbitmq.config
+    ports:
+      - "5672:5672"
+      - "15672:15672"

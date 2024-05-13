@@ -1,0 +1,6 @@
+rootProject.name = 'jdf-comopsite'
+include 'integration-fileparser'
+include 'integration-filehandler'
+include 'integration-filewriter'
+includeBuild 'common'
+
