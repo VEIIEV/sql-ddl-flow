@@ -1,0 +1,43 @@
+server:
+  port: 8083
+
+#####################################################
+#                       Rabbit                      #
+#####################################################
+
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: jaydata
+    password: toor
+    listener:
+      direct:
+        consumers-per-queue: 20
+        acknowledge-mode: auto
+        # Тип слушателя
+        type: direct
+        default-requeue-rejected: true
+        retry:
+          max-attempts: 10
+          enabled: true
+          max-interval: 1000
+          initial-interval: 500
+          multiplier: 1.2
+#####################################################
+#                     Database                      #
+#####################################################
+
+db:
+  type: PostgreSQL  # Пример:    ORACLE("Oracle"),  MSSQL("MSSQL"), MYSQL("MySQL"),    POSTGRESQL("PostgreSQL"),
+  host: localhost
+  port: 5433
+  db-name: sql_scripts
+  user:
+    name: postgres
+    password: tdm
+  schema:
+    name: public
