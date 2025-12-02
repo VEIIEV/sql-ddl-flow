@@ -32,39 +32,16 @@ public class IntegrationApplication {
 		SpringApplication.run(IntegrationApplication.class, args);
 	}
 
-
-//	@Bean
-	public IntegrationFlow processFileResult(ConnectionFactory connectionFactory,
-											 @Value("${input-directory:${HOME}/files/out}") File out) {
-		return IntegrationFlow.from(Amqp.inboundAdapter(connectionFactory, AppUtils.RESULT_QUEUE))
-				.log()
-//				.aggregate(new FileAggregator()) // эта реализация копит данные в памяти, чтобы работала пачками требуется своя реализация
-				//агрегатор ниже работает пачками , но не учитывает сервисные сообщения (логику сплиттера)
-				.aggregate(aggregatorSpec -> aggregatorSpec
-						.releaseStrategy(new MessageCountReleaseStrategy(10)) // Указываем условие завершения агрегации (например, после 10 сообщений)
-						.correlationStrategy(message -> message.getHeaders().get("file_name")) // Идентификация частей файла
-						.expireGroupsUponCompletion(true))  // удаление из памяти
-				.transform(new AbstractPayloadTransformer<Object, String>() {
-					@Override
-					protected String transformPayload(Object payload) {
-						return String.join("\n", (List<String>) payload);
-					}
-				})
-				.handle(Files.outboundAdapter(out)
-						.autoCreateDirectory(true)
-						.appendNewLine(true)
-						.fileExistsMode(APPEND)
-						.fileNameGenerator(message -> {
-							String fileName = (String) message.getHeaders().get("file_name");
-							return fileName;
-						}))
-				.get();
-	}
-
 	@Bean
 	public MessageChannel sqlExecutionChannel() {
 		return new DirectChannel();
 	}
+
+    @Bean
+    public MessageChannel sqlErrorChannel() {
+        return new DirectChannel();
+    }
+
 	/**
 	 * Новый flow для выполнения SQL DDL команд в БД.
 	 * Получает команды из очереди и выполняет их через JDBC.
@@ -72,7 +49,6 @@ public class IntegrationApplication {
 	@Bean
 	public IntegrationFlow executeSqlFlow(ConnectionFactory connectionFactory) {
 		return IntegrationFlow.from(Amqp.inboundAdapter(connectionFactory, AppUtils.RESULT_QUEUE))
-				.log() // Логируем входящее сообщение
 				.channel(sqlExecutionChannel()) // создаем канал и передаем сообщения туда
 				.get();
 	}

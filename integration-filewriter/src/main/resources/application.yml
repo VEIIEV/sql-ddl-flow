@@ -32,7 +32,7 @@ spring:
 #####################################################
 
 db:
-  type: PostgreSQL  # Пример:    ORACLE("Oracle"),  MSSQL("MSSQL"), MYSQL("MySQL"),    POSTGRESQL("PostgreSQL"),
+  type: Oracle  # Пример:    ORACLE("Oracle"),  MSSQL("MSSQL"), MYSQL("MySQL"),    POSTGRESQL("PostgreSQL"),
   host: localhost
   port: 5433
   db-name: sql_scripts

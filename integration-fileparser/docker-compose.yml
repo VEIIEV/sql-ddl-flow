@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: jaydata
+      RABBITMQ_DEFAULT_PASS: toor
+    ports:
+      # AMQP (только localhost)
+      - "127.0.0.1:5672:5672"
+      # Web UI (только localhost)
+      - "127.0.0.1:15672:15672"
+    restart: unless-stopped
