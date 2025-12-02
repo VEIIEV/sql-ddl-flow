@@ -1,10 +1,17 @@
-<appender name="SQL_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
-    <file>/var/log/sql-errors.log</file>
-    <encoder>
-        <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger - %msg%n</pattern>
-    </encoder>
-</appender>
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration>
 
-<logger name="SQL_ERROR_LOGGER" level="ERROR" additivity="false">
-<appender-ref ref="SQL_ERROR_FILE" />
-</logger>
+<configuration>
+
+    <appender name="SQL_ERROR_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>/var/log/sql-errors.log</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+
+    <logger name="SQL_ERROR_LOGGER" level="ERROR" additivity="false">
+        <appender-ref ref="SQL_ERROR_FILE"/>
+    </logger>
+</configuration>
