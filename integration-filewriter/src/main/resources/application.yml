@@ -33,11 +33,11 @@ spring:
 
 db:
   type: Oracle  # Пример:    ORACLE("Oracle"),  MSSQL("MSSQL"), MYSQL("MySQL"),    POSTGRESQL("PostgreSQL"),
-  host: localhost
-  port: 5433
-  db-name: sql_scripts
+  host: ora19c-ee-oel89-src.db.drbs
+  port: 1521
+  db-name: ora19c.db.drbs
   user:
-    name: postgres
-    password: tdm
+    name: system
+    password: qweASD123
   schema:
     name: public

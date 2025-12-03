@@ -21,7 +21,7 @@ public class IntegrationApplication {
                     "FUNCTION|PROCEDURE|PACKAGE|TRIGGER|TYPE\\s+BODY|" +
 
                     // Пользователи/роли/профили/права
-                    "USER|ROLE|PROFILE|GRANT|REVOKE|" +
+//                    "USER|ROLE|PROFILE|GRANT|REVOKE|" +
 
                     // Репликация и внешние БД
                     "MATERIALIZED\\s+VIEW|SNAPSHOT|" +
@@ -31,7 +31,7 @@ public class IntegrationApplication {
                     "DIRECTORY|LIBRARY|JAVA|" +
 
                     // Системное/хранилище
-                    "TABLESPACE|UNDO\\s+TABLESPACE|TEMPORARY\\s+TABLESPACE|" +
+//                    "TABLESPACE|UNDO\\s+TABLESPACE|TEMPORARY\\s+TABLESPACE|" +
                     "ALTER\\s+DATABASE|" +
                     // синонимыми на ссылки к внешним базам
 

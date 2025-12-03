@@ -90,10 +90,20 @@ class StreamingSqlFileSplitter extends AbstractMessageSplitter {
                 String line;
                 while ((line = reader.readLine()) != null) {
 
+
                     // вырезаем однострочные комментарии
-                    line = line.replaceAll("--.*$", "").trim();
+                    line = line
+                            .replaceAll("(?i)\\s*TRANSITION\\s*\\([^)]*\\)", "")
+                            .replaceAll("--.*$", "")
+                            .replaceAll("IBS", "C##IBS")
+                            .replaceAll("SERV_USERS", "C##SERV_USERS")
+                            .replaceAll("T_USR", "USERS").trim();
                     if (line.isEmpty()) {
                         continue;
+                    }
+
+                    if (line.charAt(line.length() - 1) == '/') {
+                        line = line.replaceAll("/", ";");
                     }
 
                     if (!inCommand) {

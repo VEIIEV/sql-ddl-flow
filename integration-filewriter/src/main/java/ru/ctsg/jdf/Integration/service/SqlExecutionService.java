@@ -7,13 +7,12 @@ import org.springframework.integration.annotation.ServiceActivator;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.MessageChannel;
-import org.springframework.messaging.MessagingException;
 import org.springframework.messaging.support.ErrorMessage;
 import org.springframework.stereotype.Service;
-import ru.ctsg.jdf.Integration.dataconnector.DataSourceFactory;
 
 @Service
 public class SqlExecutionService {
+    private  static  final Logger log = LoggerFactory.getLogger(SqlExecutionService.class);
 
     private final JdbcTemplate jdbcTemplate;
     private final MessageChannel sqlErrorChannel;
@@ -24,10 +23,14 @@ public class SqlExecutionService {
         this.sqlErrorChannel = sqlErrorChannel;
     }
 
+
     // получаем из канала и экзекьютим
     @ServiceActivator(inputChannel = "sqlExecutionChannel")
     public void executeSql(Message<String> message) {
         String sql = message.getPayload();
+        if (sql.charAt(sql.length() - 1) == ';') {
+            sql = sql.substring(0, sql.length() - 1);
+        }
         try {
             jdbcTemplate.execute(sql);
         } catch (Exception e) {
@@ -39,20 +42,7 @@ public class SqlExecutionService {
 
     @ServiceActivator(inputChannel = "sqlErrorChannel")
     public void handleSqlError(ErrorMessage errorMessage) {
-        Logger log = LoggerFactory.getLogger("SQL_ERROR_LOGGER");
-
         Throwable error = errorMessage.getPayload();
-        Message<?> failedMessage = null;
-
-        if (error instanceof MessagingException) {
-            failedMessage = ((MessagingException) error).getFailedMessage();
-        }
-
-        String sql = failedMessage != null && failedMessage.getPayload() instanceof String
-                ? (String) failedMessage.getPayload()
-                : "<unknown SQL>";
-
-        // Здесь просто логируем — дальше исключение не пробрасываем
-        log.error("Failed to execute SQL: {}", sql, error);
+        log.error("{} - {}", error.getCause().getMessage(), error.getMessage());
     }
 }
